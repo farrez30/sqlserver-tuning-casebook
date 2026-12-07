@@ -1,0 +1,4 @@
+Statement: SELECT TOP (100) invoice_id, customer_id, due_date, amount_due - amount_paid AS balance FROM dbo.invoices WHER...
+  Sort  est_rows=100 actual_rows=100
+    Compute Scalar  est_rows=16669
+      Clustered Index Scan [pk_invoices]  est_rows=16669 actual_rows=14044

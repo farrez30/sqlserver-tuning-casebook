@@ -1,0 +1,9 @@
+Statement: SELECT c.customer_id, ISNULL(b.balance, 0) AS open_balance FROM dbo.customers c LEFT JOIN ( SELECT customer_id...
+  Compute Scalar  est_rows=20000
+    Merge Join  est_rows=20000 actual_rows=20000
+      Sort  est_rows=10848 actual_rows=11774
+        Compute Scalar  est_rows=10848
+          Hash Match  est_rows=10848 actual_rows=11774
+            Compute Scalar  est_rows=20000
+              Index Seek [ix_invoices_open_due]  est_rows=20000 actual_rows=20000
+      Clustered Index Scan [pk_customers]  est_rows=20000 actual_rows=20000

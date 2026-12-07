@@ -1,0 +1,10 @@
+Statement: SELECT move_id, product_id, qty, SUM(CAST(qty AS BIGINT)) OVER (PARTITION BY product_id ORDER BY move_id ROWS ...
+  Sort  est_rows=24998 actual_rows=24998
+    Compute Scalar  est_rows=24998
+      Stream Aggregate  est_rows=24998 actual_rows=24998
+        Window Spool  est_rows=49996 actual_rows=49996
+          Segment  est_rows=24998 actual_rows=24998
+            Sequence Project  est_rows=24998 actual_rows=24998
+              Segment  est_rows=24998 actual_rows=24998
+                Compute Scalar  est_rows=24998
+                  Index Seek [ix_stock_product]  est_rows=24998 actual_rows=24998

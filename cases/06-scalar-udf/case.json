@@ -1,0 +1,6 @@
+{
+  "title": "Scalar function called once per row",
+  "symptom": "A balance list for 20,000 customers runs a hidden query 20,000 times",
+  "fix": "Replace the function call with a single grouped join",
+  "min_reads_ratio": 20
+}

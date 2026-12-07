@@ -1,0 +1,6 @@
+{
+  "title": "Implicit conversion from a mismatched parameter type",
+  "symptom": "Looking up one order by its external reference takes a full index scan",
+  "fix": "Declare the parameter with the column's type (VARCHAR, not NVARCHAR)",
+  "min_reads_ratio": 20
+}

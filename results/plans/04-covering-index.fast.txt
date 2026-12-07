@@ -1,0 +1,4 @@
+Statement: SELECT TOP (100) invoice_id, customer_id, due_date, amount_due - amount_paid AS balance FROM dbo.invoices WHER...
+  Top  est_rows=100 actual_rows=100
+    Compute Scalar  est_rows=100
+      Index Seek [ix_invoices_open_due]  est_rows=100 actual_rows=100

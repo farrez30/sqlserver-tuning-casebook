@@ -1,0 +1,11 @@
+# Local SQL Server 2022 for running the casebook. The password is a throwaway
+# value for a container that only listens on localhost.
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Casebook_Passw0rd!"
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    ports:
+      - "127.0.0.1:${CASEBOOK_PORT:-1433}:1433"

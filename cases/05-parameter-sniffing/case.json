@@ -1,0 +1,6 @@
+{
+  "title": "Parameter sniffing on a skewed column",
+  "symptom": "A stored procedure is fast for most customers and crawls for the one with 75,000 orders",
+  "fix": "OPTION (RECOMPILE) so each call is planned for its own parameter value",
+  "min_reads_ratio": 20
+}

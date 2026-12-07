@@ -1,0 +1,4 @@
+Statement: SELECT order_id, customer_id, order_date, total_amount FROM dbo.orders WHERE order_ref = @ref
+  Nested Loops  est_rows=1 actual_rows=1
+    Index Seek [ix_orders_ref]  est_rows=1 actual_rows=1
+    Clustered Index Seek [pk_orders]  est_rows=1 actual_rows=1

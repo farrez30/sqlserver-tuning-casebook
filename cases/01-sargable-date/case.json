@@ -1,0 +1,6 @@
+{
+  "title": "Function on a column in the WHERE clause",
+  "symptom": "Monthly revenue report scans the whole date index although the index exists",
+  "fix": "Rewrite YEAR()/MONTH() as a half-open date range (SARGable predicate)",
+  "min_reads_ratio": 10
+}

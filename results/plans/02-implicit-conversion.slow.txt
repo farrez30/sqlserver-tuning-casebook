@@ -1,0 +1,5 @@
+Statement: SELECT order_id, customer_id, order_date, total_amount FROM dbo.orders WHERE order_ref = @ref
+  WARNING implicit conversion (Seek Plan): CONVERT_IMPLICIT(nvarchar(20),[casebook].[dbo].[orders].[order_ref],0)=[@ref]
+  Nested Loops  est_rows=1 actual_rows=1
+    Index Scan [ix_orders_ref]  est_rows=1 actual_rows=1
+    Clustered Index Seek [pk_orders]  est_rows=1 actual_rows=1

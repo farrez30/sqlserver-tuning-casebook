@@ -1,0 +1,6 @@
+{
+  "title": "Missing composite covering index",
+  "symptom": "Top-N 'oldest open invoices' query scans the whole invoices table to sort it",
+  "fix": "Index on (status, due_date) INCLUDE the selected columns; the query text is unchanged",
+  "min_reads_ratio": 50
+}

@@ -1,0 +1,7 @@
+Statement: SELECT status, COUNT(*) AS orders_count, SUM(total_amount) AS revenue FROM dbo.orders WHERE customer_id = @cus...
+  Compute Scalar  est_rows=3
+    Stream Aggregate  est_rows=3 actual_rows=4
+      Sort  est_rows=11 actual_rows=75012
+        Nested Loops  est_rows=11 actual_rows=75012
+          Index Seek [ix_orders_customer]  est_rows=11 actual_rows=75012
+          Clustered Index Seek [pk_orders]  est_rows=1 actual_rows=75012

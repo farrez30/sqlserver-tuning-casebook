@@ -1,0 +1,6 @@
+{
+  "title": "Cursor loop building a running total",
+  "symptom": "A ledger report that walks 25,000 stock moves row by row (RBAR)",
+  "fix": "One set-based statement: SUM() OVER (PARTITION BY ... ORDER BY ... ROWS UNBOUNDED PRECEDING)",
+  "min_reads_ratio": 20
+}

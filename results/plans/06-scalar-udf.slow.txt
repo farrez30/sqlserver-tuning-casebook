@@ -1,0 +1,3 @@
+Statement: SELECT customer_id, dbo.fn_open_balance(customer_id) AS open_balance FROM dbo.customers ORDER BY customer_id
+  Compute Scalar  est_rows=20000 actual_rows=20000  calls [casebook].[dbo].[fn_open_balance]([casebook].[dbo].[custome
+    Clustered Index Scan [pk_customers]  est_rows=20000 actual_rows=20000

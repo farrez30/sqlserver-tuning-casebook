@@ -1,0 +1,5 @@
+Statement: SELECT status, COUNT(*) AS orders_count, SUM(total_amount) AS revenue FROM dbo.orders WHERE order_date >= '202...
+  Sort  est_rows=4 actual_rows=4
+    Compute Scalar  est_rows=4
+      Hash Match  est_rows=4 actual_rows=4
+        Index Seek [ix_orders_order_date]  est_rows=12730 actual_rows=12730
