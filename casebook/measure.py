@@ -11,15 +11,21 @@ from .planfmt import format_plans
 
 
 def run_case(conn, case, runs=3, with_plans=False):
-    db.run_script(conn, case.read("before"))
-    slow = db.measure(conn, case.slow, runs)
-    plans = {}
-    if with_plans:
-        plans["slow"] = format_plans(db.actual_plans(conn, case.plan_script("slow")))
-    db.run_script(conn, case.read("after"))
-    fast = db.measure(conn, case.fast, runs)
-    if with_plans:
-        plans["fast"] = format_plans(db.actual_plans(conn, case.plan_script("fast")))
+    """Slow state, measure, fix, measure. `undo.sql` always restores the baseline,
+    so one case's indexes and procedures never change another case's plans."""
+    db.run_script(conn, case.read("undo"))
+    try:
+        db.run_script(conn, case.read("before"))
+        slow = db.measure(conn, case.slow, runs)
+        plans = {}
+        if with_plans:
+            plans["slow"] = format_plans(db.actual_plans(conn, case.plan_script("slow")))
+        db.run_script(conn, case.read("after"))
+        fast = db.measure(conn, case.fast, runs)
+        if with_plans:
+            plans["fast"] = format_plans(db.actual_plans(conn, case.plan_script("fast")))
+    finally:
+        db.run_script(conn, case.read("undo"))
     return {"slow": slow, "fast": fast, "plans": plans}
 
 

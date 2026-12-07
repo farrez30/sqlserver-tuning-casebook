@@ -5,22 +5,22 @@
       "slow": {
         "row_count": 4,
         "logical_reads": 1204,
-        "cpu_ms": 50,
+        "cpu_ms": 52,
         "elapsed_ms": 54
       },
       "fast": {
         "row_count": 4,
         "logical_reads": 54,
         "cpu_ms": 3,
-        "elapsed_ms": 7
+        "elapsed_ms": 6
       }
     },
     "02-implicit-conversion": {
       "slow": {
         "row_count": 1,
         "logical_reads": 1024,
-        "cpu_ms": 32,
-        "elapsed_ms": 35
+        "cpu_ms": 35,
+        "elapsed_ms": 36
       },
       "fast": {
         "row_count": 1,
@@ -32,23 +32,23 @@
     "03-running-balance-cursor": {
       "slow": {
         "row_count": 24998,
-        "logical_reads": 76604,
-        "cpu_ms": 596,
-        "elapsed_ms": 674
+        "logical_reads": 76581,
+        "cpu_ms": 613,
+        "elapsed_ms": 724
       },
       "fast": {
         "row_count": 24998,
         "logical_reads": 59,
-        "cpu_ms": 55,
-        "elapsed_ms": 116
+        "cpu_ms": 36,
+        "elapsed_ms": 79
       }
     },
     "04-covering-index": {
       "slow": {
         "row_count": 100,
         "logical_reads": 1652,
-        "cpu_ms": 25,
-        "elapsed_ms": 27
+        "cpu_ms": 19,
+        "elapsed_ms": 22
       },
       "fast": {
         "row_count": 100,
@@ -60,29 +60,29 @@
     "05-parameter-sniffing": {
       "slow": {
         "row_count": 4,
-        "logical_reads": 225584,
-        "cpu_ms": 200,
-        "elapsed_ms": 206
+        "logical_reads": 225554,
+        "cpu_ms": 166,
+        "elapsed_ms": 169
       },
       "fast": {
         "row_count": 4,
         "logical_reads": 2065,
-        "cpu_ms": 50,
-        "elapsed_ms": 55
+        "cpu_ms": 46,
+        "elapsed_ms": 49
       }
     },
     "06-scalar-udf": {
       "slow": {
         "row_count": 20000,
-        "logical_reads": 2200154,
-        "cpu_ms": 20717,
-        "elapsed_ms": 20804
+        "logical_reads": 790632,
+        "cpu_ms": 703,
+        "elapsed_ms": 734
       },
       "fast": {
         "row_count": 20000,
-        "logical_reads": 264,
-        "cpu_ms": 45,
-        "elapsed_ms": 164
+        "logical_reads": 1806,
+        "cpu_ms": 42,
+        "elapsed_ms": 98
       }
     }
   }

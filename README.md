@@ -10,18 +10,18 @@ Measured on SQL Server 2022 (RTM-CU27-GDR, 16.0.4315.2) in a Docker container, 3
 
 | # | Problem | Logical reads before | after | Elapsed before | after |
 |---|---|---:|---:|---:|---:|
-| [01](cases/01-sargable-date) | `YEAR()` / `MONTH()` on an indexed date column | 1,204 | 54 | 54 ms | 7 ms |
-| [02](cases/02-implicit-conversion) | `NVARCHAR` parameter against a `VARCHAR` column | 1,024 | 6 | 35 ms | 1 ms |
-| [03](cases/03-running-balance-cursor) | Cursor loop for a running stock balance | 76,604 | 59 | 674 ms | 116 ms |
-| [04](cases/04-covering-index) | Top-N query with no composite covering index | 1,652 | 3 | 27 ms | 1 ms |
-| [05](cases/05-parameter-sniffing) | Cached plan reused for a very different parameter | 225,584 | 2,065 | 206 ms | 55 ms |
-| [06](cases/06-scalar-udf) | Scalar function called per row (not inlinable) | 2,200,154 | 264 | 20,804 ms | 164 ms |
+| [01](cases/01-sargable-date) | `YEAR()` / `MONTH()` on an indexed date column | 1,204 | 54 | 54 ms | 6 ms |
+| [02](cases/02-implicit-conversion) | `NVARCHAR` parameter against a `VARCHAR` column | 1,024 | 6 | 36 ms | 1 ms |
+| [03](cases/03-running-balance-cursor) | Cursor loop for a running stock balance | 76,581 | 59 | 724 ms | 79 ms |
+| [04](cases/04-covering-index) | Top-N query with no composite covering index | 1,652 | 3 | 22 ms | 1 ms |
+| [05](cases/05-parameter-sniffing) | Cached plan reused for a very different parameter | 225,554 | 2,065 | 169 ms | 49 ms |
+| [06](cases/06-scalar-udf) | Scalar function called per row (not inlinable) | 790,632 | 1,806 | 734 ms | 98 ms |
 
 The files behind this table are in [`results/`](results): `RESULTS.md`, `measurements.json`, and the actual execution plan of each query before and after as text (`results/plans/`). Each case folder has a short write-up of the diagnosis, the fix, and when the fix is the wrong one.
 
 ## How I measure
 
-- **Logical reads** are the main number. They are 8 KB pages read from the buffer cache, and they come from the session counter (`sys.dm_exec_sessions.logical_reads`) taken before and after the query. That counter includes the work done inside functions, cursors and temp tables, which a plan alone does not show. Reads are repeatable: the same data gave the same counts within a dozen reads across two clean runs.
+- **Logical reads** are the main number. They are 8 KB pages read from the buffer cache, and they come from the session counter (`sys.dm_exec_sessions.logical_reads`) taken before and after the query. That counter includes the work done inside functions, cursors and temp tables, which a plan alone does not show. Reads are repeatable: across three clean runs (two local, one in CI) each case varied by under 0.2%.
 - **Elapsed time** is the median of three runs with a warm cache, measured from the Python client including fetching the rows. It depends on the machine, so treat it as an illustration. Reads are what transfers to another server.
 - **Plans** are actual execution plans (`SET STATISTICS XML ON`), reduced to an indented operator tree with estimated and actual row counts.
 - **Same answer.** A fix that returns different rows is a bug, not a speed-up. Every case compares the full result sets of the old and new query.
@@ -57,7 +57,7 @@ results/        numbers and plans written by casebook.measure
 diagnostics.sql three read-only queries for finding candidates on a real server
 ```
 
-A case may contain `before.sql` (put the database into the slow state), `after.sql` (apply the fix), and `-- MEASURE` inside `slow.sql` to mark that everything above it is warm-up.
+A case may contain `before.sql` (put the database into the slow state), `after.sql` (apply the fix), `undo.sql` (restore the baseline, always run), and `-- MEASURE` inside `slow.sql` to mark that everything above it is warm-up.
 
 ## Limits
 

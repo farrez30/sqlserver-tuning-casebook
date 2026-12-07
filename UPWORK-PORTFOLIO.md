@@ -8,10 +8,10 @@ Upwork's portfolio form: title up to 70 characters, description up to 600 charac
 SQL Server query tuning casebook: 6 slow queries, measured fixes
 ```
 
-## Description (534 characters)
+## Description (532 characters)
 
 ```
-Six slow-query patterns on a synthetic ERP schema, each with the T-SQL fix and a measurement on SQL Server 2022: function on an indexed column, implicit conversion, cursor to set-based, covering index, parameter sniffing, scalar UDF. Logical reads drop from 1,204 to 54 on the simplest case and from 2.2 million to 264 on the scalar-function case. Tests confirm the fixed query returns identical rows and reads far fewer pages; CI runs them against a SQL Server container. All data is synthetic. Python, T-SQL, Docker, GitHub Actions.
+Six slow-query patterns on a synthetic ERP schema, each with the T-SQL fix and a measurement on SQL Server 2022: function on an indexed column, implicit conversion, cursor to set-based, covering index, parameter sniffing, scalar UDF. Logical reads drop from 1,204 to 54 on the simplest case and from 790,632 to 1,806 on the scalar-function case. Tests confirm the fixed query returns identical rows and reads far fewer pages; CI runs them against a SQL Server container. All data is synthetic. Python, T-SQL, Docker, GitHub Actions.
 ```
 
 ## Skills to add

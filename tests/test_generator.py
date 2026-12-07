@@ -29,3 +29,13 @@ def test_skew_that_case_5_depends_on(conn):
 def test_diagnostics_script_runs(conn):
     from casebook.db import ROOT
     db.run_script(conn, (ROOT / "diagnostics.sql").read_text(encoding="utf-8"))
+
+
+def test_cases_leave_the_baseline_untouched(conn):
+    """Runs after test_cases.py in a full session: no case may leave objects behind."""
+    indexes = {r[0] for r in db.run_batch(conn, "SELECT i.name FROM sys.indexes i JOIN sys.objects o ON o.object_id = i.object_id "
+                                   "WHERE o.is_ms_shipped = 0 AND i.name LIKE 'ix[_]%'")}
+    assert indexes == {"ix_customers_code", "ix_orders_customer", "ix_orders_order_date",
+                       "ix_orders_ref", "ix_invoices_customer", "ix_stock_product"}
+    leftovers = db.run_batch(conn, "SELECT name FROM sys.objects WHERE type IN ('P','FN','IF','TF') AND is_ms_shipped = 0")
+    assert leftovers == []
