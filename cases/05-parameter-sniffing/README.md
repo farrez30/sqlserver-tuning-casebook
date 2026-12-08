@@ -8,9 +8,9 @@
 
 **Alternatives, and when RECOMPILE is the wrong choice.**
 - It adds compile CPU to every call. For a procedure called thousands of times a second with mostly similar values, that cost is not worth paying.
-- `OPTIMIZE FOR UNKNOWN` uses an average-density estimate. It gives one stable plan, which may suit neither extreme.
+- `OPTIMIZE FOR UNKNOWN` uses an average-density estimate and gives one stable plan. Measured here it did not help: 225,592 reads, the same seek-and-lookup plan, because the average customer is small.
 - Two procedures or an `IF` on a row-count threshold, each with its own statement, keep both plans cached.
-- A covering index on `(customer_id) INCLUDE (status, total_amount)` would make the seek plan cheap for large customers too. Not measured here.
+- A covering index on `(customer_id) INCLUDE (status, total_amount)` removes the key lookups, so the cached seek plan is cheap for every customer. Measured: 734 reads, lower than `RECOMPILE` (2,065), with no compile cost per call. It costs index space and write overhead. In this test it is the better fix.
 - Query Store can force a known-good plan without touching code.
 
 **Reproducing it.** The warm-up half of `slow.sql` (everything above `-- MEASURE`) is what plants the small-customer plan. Without it you would be measuring a correct plan for customer 1.

@@ -10,5 +10,5 @@
 
 **Cost and alternatives.**
 - Every insert and update on those columns now maintains one more index. On a write-heavy table, weigh that.
-- If open invoices stay a small share of the table, a filtered index (`WHERE status = 'OPEN'`) is smaller. It only helps queries whose predicate matches the filter; with parameterised queries that can need `OPTION (RECOMPILE)`. Not measured here.
+- If open invoices stay a small share of the table, a filtered index (`WHERE status = 'OPEN'`) is smaller. It only helps queries whose predicate matches the filter. Measured (`results/alternatives.md`): 2 reads against 3 for the composite index, same rows. With a parameterised `@status` the optimizer cannot use it without `OPTION (RECOMPILE)` (documented behaviour, not measured here).
 - The missing-index DMVs would suggest something similar, but they ignore write cost and overlap with existing indexes. Treat their output as a hint and check it against the plan.

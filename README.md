@@ -17,7 +17,7 @@ Measured on SQL Server 2022 (RTM-CU27-GDR, 16.0.4315.2) in a Docker container, 3
 | [05](cases/05-parameter-sniffing) | Cached plan reused for a very different parameter | 225,554 | 2,065 | 169 ms | 49 ms |
 | [06](cases/06-scalar-udf) | Scalar function called per row (not inlinable) | 790,632 | 1,806 | 734 ms | 98 ms |
 
-The files behind this table are in [`results/`](results): `RESULTS.md`, `measurements.json`, and the actual execution plan of each query before and after as text (`results/plans/`). Each case folder has a short write-up of the diagnosis, the fix, and when the fix is the wrong one.
+The files behind this table are in [`results/`](results): `RESULTS.md`, `measurements.json`, and the actual execution plan of each query before and after as text (`results/plans/`). `results/alternatives.md` measures the other fixes the case notes discuss (filtered index, covering index, `OPTIMIZE FOR UNKNOWN`, inlined function, table-valued function). In case 05 the covering index beat the `RECOMPILE` fix used in the table, 734 reads against 2,065. Each case folder has a short write-up of the diagnosis, the fix, and when the fix is the wrong one.
 
 ## How I measure
 
@@ -28,7 +28,7 @@ The files behind this table are in [`results/`](results): `RESULTS.md`, `measure
 
 ## What the tests check
 
-`pytest` runs, for each case: the slow query returns rows, the fixed query returns identical rows, and the fixed query reads at least N times fewer pages (N is set per case in `case.json`, well below what was measured). There are also tests that the data generator is deterministic (fixed row counts and column totals), that the data has the skew case 05 needs, and that `diagnostics.sql` runs.
+`pytest` runs, for each case: the slow query returns rows, the fixed query returns identical rows, and the fixed query reads at least N times fewer pages (N is set per case in `case.json`, well below what was measured). `tests/test_alternatives.py` does the same for the alternatives in `casebook/alternatives.py` and checks the reads the case notes quote. There are also tests that the data generator is deterministic (fixed row counts and column totals), that the data has the skew case 05 needs, and that `diagnostics.sql` runs.
 
 I checked that the tests can fail: changing `<` to `<=` in the date range of case 01 turns its identical-rows test red, and removing the index in case 04 turns its reads test red.
 
@@ -40,8 +40,9 @@ You need Docker and Python 3.10+.
 docker compose up -d                       # SQL Server 2022 on localhost:1433
 python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pytest                                     # builds the database, runs all cases (about a minute)
+pytest                                     # builds the database, runs all cases (about four minutes, mostly the scalar-function case)
 python -m casebook.measure                 # rewrites results/
+python -m casebook.alternatives            # rewrites results/alternatives.md
 ```
 
 `pymssql` ships its own TDS client, so no ODBC driver or `sqlcmd` is needed. Set `CASEBOOK_HOST`, `CASEBOOK_PORT`, `CASEBOOK_USER` and `CASEBOOK_PASSWORD` to use another server. The compose file's password is a throwaway for a container bound to localhost.
@@ -64,6 +65,6 @@ A case may contain `before.sql` (put the database into the slow state), `after.s
 - The data is small next to a production ERP database. Scans scale with table size and seeks do not, so the gap grows on larger tables.
 - Cold-cache I/O, concurrency, and blocking are not measured.
 - Results hold for SQL Server 2022 at its default compatibility level, 160. Some cases behave differently on other versions; the case notes say where.
-- Case 06 pins `WITH INLINE = OFF`. On SQL Server 2019+ a simple scalar function may be inlined automatically and cost much less. The case note explains it.
+- Case 06 pins `WITH INLINE = OFF` to show the classic behaviour. With inlining allowed the plan was still heavy in this test (see the case note).
 
 MIT licence.
