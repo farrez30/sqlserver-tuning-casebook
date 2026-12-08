@@ -17,7 +17,7 @@ Measured on SQL Server 2022 (RTM-CU27-GDR, 16.0.4315.2) in a Docker container, 3
 | [05](cases/05-parameter-sniffing) | Cached plan reused for a very different parameter | 225,554 | 2,065 | 169 ms | 49 ms |
 | [06](cases/06-scalar-udf) | Scalar function called per row (not inlinable) | 790,632 | 1,806 | 734 ms | 98 ms |
 
-The files behind this table are in [`results/`](results): `RESULTS.md`, `measurements.json`, and the actual execution plan of each query before and after as text (`results/plans/`). `results/alternatives.md` measures the other fixes the case notes discuss (filtered index, covering index, `OPTIMIZE FOR UNKNOWN`, inlined function, table-valued function). In case 05 the covering index beat the `RECOMPILE` fix used in the table, 734 reads against 2,065. Each case folder has a short write-up of the diagnosis, the fix, and when the fix is the wrong one.
+The files behind this table are in [`results/`](results): `RESULTS.md`, `measurements.json`, and the actual execution plan of each query before and after as text (`results/plans/`). `results/alternatives.md` measures the other fixes the case notes discuss (filtered index, covering index, `OPTIMIZE FOR UNKNOWN`, inlined function, table-valued function). In case 05 the covering index beat the `RECOMPILE` fix used in the table: 589 to 734 reads (CI and local) against 2,065. Each case folder has a short write-up of the diagnosis, the fix, and when the fix is the wrong one.
 
 ## How I measure
 
